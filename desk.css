@@ -1783,3 +1783,9 @@ html.on-case .dock{display:none!important}
 #app .cs2 .fx-top{padding-top:136px}
 #app .cs2 .cs-cover>img{max-height:max(300px,calc(100vh - 136px - 190px))}
 @media (max-width:760px){#app .cs2 .fx-top{padding-top:96px}#app .cs2 .cs-cover>img{max-height:none}}
+
+/* Flightmate card, lighter in the light theme only (Nov 2026, her ask); dark theme unchanged */
+:root:not([data-theme="dark"]) .wk-grid .wc-art.wc-flight{background:#F0F5F7}
+:root:not([data-theme="dark"]) .wc-fl-bg i:nth-child(1){background:radial-gradient(closest-side,#D3E3EA,transparent)}
+:root:not([data-theme="dark"]) .wc-fl-bg i:nth-child(2){background:radial-gradient(closest-side,#F7EACB,transparent)}
+:root:not([data-theme="dark"]) .wc-fl-bg i:nth-child(3){background:radial-gradient(closest-side,#E4EEF2,transparent)}
