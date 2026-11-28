@@ -1152,6 +1152,20 @@ function themeToggle(){
   set(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light");
   b.addEventListener("click",()=>set(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"));
 }
+/* Sliding nav highlight (Nov 2026, her ask): one pill moves from the old tab to the new one instead of jumping */
+function navInd(){
+  const ul=document.querySelector(".dock.pill ul"); if(!ul) return;
+  let ind=ul.querySelector(".pl-ind");
+  if(!ind){ ind=document.createElement("li"); ind.className="pl-ind"; ind.setAttribute("aria-hidden","true"); ul.prepend(ind); ul.parentElement.classList.add("has-ind"); }
+  const a=ul.querySelector(".pl.active");
+  if(!a||!a.offsetWidth){ ind.style.opacity="0"; return; }
+  const first=!ind.dataset.ready;
+  if(first) ind.style.transition="none";
+  ind.style.width=a.offsetWidth+"px"; ind.style.transform=`translateX(${a.parentElement.offsetLeft+a.offsetLeft}px)`; ind.style.opacity="1";
+  if(first){ ind.offsetWidth; ind.style.transition=""; ind.dataset.ready="1"; }
+}
+addEventListener("resize",()=>navInd());
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>navInd());
 function dock(){ themeToggle(); return; /* pill nav has no magnification */
   const d=document.querySelector(".dock"); if(!d||reduce||!matchMedia("(hover:hover)").matches) return;
   const items=[...d.querySelectorAll(".dk")];
@@ -1199,7 +1213,7 @@ function route(){
   let view=TOP.includes(h)?h:"work";
   if(CASES[h]) view="case:"+h; else if(POSTMAP[h]) view="post:"+h;
   const tab=view.startsWith("case")?"work":view.startsWith("post")?"journal":view;
-  document.querySelectorAll(".dock a[data-r]").forEach(a=>{const on=a.dataset.r===tab; a.classList.toggle("active",on); if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");});
+  document.querySelectorAll(".dock a[data-r]").forEach(a=>{const on=a.dataset.r===tab; a.classList.toggle("active",on); if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");}); requestAnimationFrame(()=>navInd());
   if(view!==shown){
     app.innerHTML=view.startsWith("case:")?renderCase(h):view.startsWith("post:")?renderPost(h):PAGES[view]();
     shown=view; window.scrollTo({top:0,behavior:"instant"}); wire(); crumb(view,h); csToc(); document.documentElement.classList.toggle("on-case",view.startsWith("case:")||view.startsWith("post:"));

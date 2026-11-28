@@ -1789,3 +1789,14 @@ html.on-case .dock{display:none!important}
 :root:not([data-theme="dark"]) .wc-fl-bg i:nth-child(1){background:radial-gradient(closest-side,#D3E3EA,transparent)}
 :root:not([data-theme="dark"]) .wc-fl-bg i:nth-child(2){background:radial-gradient(closest-side,#F7EACB,transparent)}
 :root:not([data-theme="dark"]) .wc-fl-bg i:nth-child(3){background:radial-gradient(closest-side,#E4EEF2,transparent)}
+
+/* Sliding nav highlight (Nov 2026, her ask): one pill (.pl-ind, app.js navInd) glides between tabs */
+.dock.pill ul{position:relative}
+.dock.pill .pl-ind{position:absolute;left:0;top:50%;height:46px;margin-top:-23px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(20,28,79,.12),0 0 0 .5px rgba(20,28,79,.06);pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.22,.8,.25,1),width .45s cubic-bezier(.22,.8,.25,1),opacity .2s}
+.dock.pill li{position:relative}
+.dock.pill .pl-ind{position:absolute}
+.dock.has-ind .pl.active{background:none;box-shadow:none}
+.dock.has-ind .pl{transition:color .3s}
+@media (max-width:560px){.dock.pill .pl-ind{height:40px;margin-top:-20px}}
+:root[data-theme="dark"] .dock.pill .pl-ind{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+@media (prefers-reduced-motion:reduce){.dock.pill .pl-ind{transition:none}}
